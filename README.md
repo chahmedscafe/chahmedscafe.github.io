@@ -22,6 +22,12 @@ with a matte, home-baked finish.
 Everything is functional: the carousel, packaging, coffee menu, "Add to order", the order drawer (demo checkout)
 and chapter navigation.
 
+## Open the demo without installing anything
+
+`ChAhmeds-Cafe-demo.html` is the whole site in one file. Double-click it to open it in your browser
+(Chrome, Edge, Safari or Firefox); it works offline. To rebuild that file after changes: `npm run build:single`
+(output: `dist-single/index.html`).
+
 ## Run it locally
 
 Requires [Node.js](https://nodejs.org/) 18 or newer.
