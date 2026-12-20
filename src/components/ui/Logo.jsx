@@ -1,12 +1,13 @@
 import { useId } from 'react'
-import { LOGO_SRC, BRAND } from '../../data/brand'
+import { LOGO_SRC, LOGO_SMALL, BRAND } from '../../data/brand'
 
 // The round chocolate-brown badge. Replace with your real logo by setting
 // LOGO_SRC in src/data/brand.js — every logo on the site will follow.
 export default function Logo({ size = 120, className = '', title = BRAND.name, light = false }) {
   const id = useId().replace(/:/g, '')
   if (LOGO_SRC) {
-    return <img src={LOGO_SRC} width={size} height={size} alt={title} className={`logo-img ${className}`} style={{ borderRadius: '50%' }} />
+    const src = size <= 128 && LOGO_SMALL ? LOGO_SMALL : LOGO_SRC
+    return <img src={src} width={size} height={size} alt={title} className={`logo-img ${className}`} draggable="false" style={{ borderRadius: '50%' }} />
   }
   const ink = light ? '#4a2c1a' : '#f7efe3'
   const bg = light ? '#f7efe3' : '#4a2c1a'

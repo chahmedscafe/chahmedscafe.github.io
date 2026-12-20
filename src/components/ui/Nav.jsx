@@ -8,6 +8,7 @@ const LINKS = [
   ['#bakers', 'Our bakers'],
   ['#coffee', 'Coffee bar'],
   ['#barakah', 'Barakah'],
+  ['#prayer-room', "Du'a board"],
 ]
 
 export default function Nav() {
@@ -21,7 +22,7 @@ export default function Nav() {
     let id
     const tick = () => {
       if (bar.current) bar.current.style.transform = `scaleX(${scroll.progress})`
-      const a = Math.min(3, Math.floor(scroll.chapter + 0.35))
+      const a = Math.min(4, Math.floor(scroll.chapter + 0.35))
       setActive((p) => (p === a ? p : a))
       id = requestAnimationFrame(tick)
     }

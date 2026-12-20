@@ -1,0 +1,138 @@
+// Flat, hand-drawn style portraits of the two of us, based on the logo.
+// Each character is an SVG <g> drawn in a 220×440 box (feet at y=440,
+// counter usually hides everything below ~y=300). Arms are separate
+// groups that animate around the shoulder with CSS keyframes.
+
+const SKIN_HER = '#f2c6a4'
+const SKIN_HIM = '#d49a74'
+const HIJAB = '#7c2f24'
+const HIJAB_DARK = '#5f2119'
+const NAVY = '#24324f'
+const INK = '#2b180e'
+
+function Eyes({ y = 0, happy = false, gap = 26 }) {
+  if (happy) {
+    return (
+      <g className="blink" style={{ transformOrigin: `110px ${92 + y}px` }}>
+        {[-1, 1].map((s) => (
+          <path key={s} d={`M${110 + s * gap / 2 - 6} ${92 + y} q6 -6 12 0`} stroke={INK} strokeWidth="3.2" fill="none" strokeLinecap="round" />
+        ))}
+      </g>
+    )
+  }
+  return (
+    <g className="blink" style={{ transformOrigin: `110px ${92 + y}px` }}>
+      {[-1, 1].map((s) => (
+        <g key={s}>
+          <ellipse cx={110 + (s * gap) / 2} cy={92 + y} rx="4.2" ry="5.2" fill={INK} />
+          <circle cx={110 + (s * gap) / 2 + 1.4} cy={90 + y} r="1.4" fill="#fff" />
+        </g>
+      ))}
+    </g>
+  )
+}
+
+function Arm({ side, sleeve, skin, pose, children, cuff }) {
+  // shoulder pivot
+  const sx = side < 0 ? 62 : 158
+  return (
+    <g className={`arm arm-${side < 0 ? 'l' : 'r'} pose-${pose}`} style={{ transformOrigin: `${sx}px 182px` }}>
+      <path d={`M${sx - 16} 176 q-4 60 2 112 l28 0 q6 -52 2 -112 z`} fill={sleeve} />
+      {cuff && <rect x={sx - 15} y="278" width="30" height="9" rx="3" fill={cuff} />}
+      <circle cx={sx} cy="296" r="13" fill={skin} />
+      {children}
+    </g>
+  )
+}
+
+export function Her({ x = 0, y = 0, scale = 1, pose = 'hold', apron = '#d9c3a0', apronStrap = '#b08a5e', children, leftProp, rightProp, flip = false }) {
+  return (
+    <g transform={`translate(${x} ${y}) scale(${flip ? -scale : scale} ${scale}) translate(-110 -440)`} className={`character her pose-${pose}`}>
+      <g className="sway" style={{ transformOrigin: '110px 440px' }}>
+        {/* hijab back drape */}
+        <path d="M110 22 C 52 22, 36 82, 40 140 C 42 190, 30 240, 34 300 L 186 300 C 190 240, 178 190, 180 140 C 184 82, 168 22, 110 22 Z" fill={HIJAB_DARK} />
+        {/* blouse / body */}
+        <path d="M52 182 Q110 158 168 182 L 178 440 L 42 440 Z" fill="#f5ecdf" />
+        <path d="M110 190 L110 440" stroke="#e2d4c0" strokeWidth="2" />
+        {[230, 262].map((by) => <circle key={by} cx="118" cy={by} r="3.2" fill="#d8c8b2" stroke="#bfa98d" />)}
+        {/* apron */}
+        {apron && (
+          <g>
+            <path d="M70 250 L150 250 L160 440 L60 440 Z" fill={apron} />
+            <path d="M74 252 L146 252" stroke={apronStrap} strokeWidth="3" strokeDasharray="5 4" />
+            <path d="M80 250 L92 196 M140 250 L128 196" stroke={apronStrap} strokeWidth="5" strokeLinecap="round" />
+            <rect x="92" y="290" width="36" height="26" rx="4" fill="none" stroke={apronStrap} strokeWidth="2.5" strokeDasharray="4 3" />
+          </g>
+        )}
+        {/* hijab front drape over chest */}
+        <path d="M66 120 C 60 170, 72 200, 110 222 C 148 200, 160 170, 154 120 Z" fill={HIJAB} />
+        {/* face */}
+        <ellipse cx="110" cy="98" rx="33" ry="39" fill={SKIN_HER} />
+        {/* hair fringe */}
+        <path d="M78 84 C 82 58, 102 52, 118 58 C 104 62, 96 72, 94 86 C 90 78, 84 78, 78 84 Z" fill="#6b3a26" />
+        {/* hijab frame around face */}
+        <path d="M110 34 C 66 34, 62 80, 70 118 C 74 140, 90 152, 110 156 C 130 152, 146 140, 150 118 C 158 80, 154 34, 110 34 Z M110 56 C 136 56, 146 76, 144 104 C 142 128, 130 142, 110 142 C 90 142, 78 128, 76 104 C 74 76, 84 56, 110 56 Z" fill={HIJAB} fillRule="evenodd" />
+        <path d="M84 50 C 96 42, 124 42, 136 50" stroke={HIJAB_DARK} strokeWidth="3" fill="none" opacity="0.5" />
+        <Eyes y={6} />
+        <circle cx="90" cy="112" r="7" fill="#e89a8c" opacity="0.55" />
+        <circle cx="130" cy="112" r="7" fill="#e89a8c" opacity="0.55" />
+        <path d="M100 118 Q110 128 120 118 Q110 122 100 118 Z" fill="#a8423b" stroke="#a8423b" strokeWidth="2" strokeLinejoin="round" />
+        {children}
+      </g>
+      <Arm side={-1} sleeve="#f5ecdf" skin={SKIN_HER} pose={pose} cuff="#e6d8c4">{leftProp}</Arm>
+      <Arm side={1} sleeve="#f5ecdf" skin={SKIN_HER} pose={pose} cuff="#e6d8c4">{rightProp}</Arm>
+    </g>
+  )
+}
+
+export function Him({ x = 0, y = 0, scale = 1, pose = 'hold', apron = '#c4864a', apronStrap = '#8a5a30', shirt = NAVY, children, leftProp, rightProp, flip = false }) {
+  const curls = [
+    [70, 60, 15], [84, 42, 16], [104, 34, 17], [126, 36, 16], [144, 48, 15], [152, 66, 13], [66, 78, 12],
+    [94, 50, 12], [118, 48, 12], [136, 58, 12], [156, 84, 10], [64, 94, 9],
+  ]
+  return (
+    <g transform={`translate(${x} ${y}) scale(${flip ? -scale : scale} ${scale}) translate(-110 -440)`} className={`character him pose-${pose}`}>
+      <g className="sway alt" style={{ transformOrigin: '110px 440px' }}>
+        {/* body */}
+        <path d="M44 186 Q110 160 176 186 L 186 440 L 34 440 Z" fill={shirt} />
+        <path d="M110 176 L110 440" stroke="rgba(0,0,0,0.18)" strokeWidth="2" />
+        {[214, 246, 278].map((by) => <circle key={by} cx="110" cy={by} r="3" fill="#e9e4da" />)}
+        {/* collar */}
+        <path d="M86 168 L110 196 L100 206 L78 180 Z M134 168 L110 196 L120 206 L142 180 Z" fill="#f4f1ea" stroke="#d5cfc4" strokeWidth="1.5" />
+        {apron && (
+          <g>
+            <path d="M66 252 L154 252 L164 440 L56 440 Z" fill={apron} />
+            <path d="M70 254 L150 254" stroke={apronStrap} strokeWidth="3" strokeDasharray="5 4" />
+            <path d="M76 252 L90 196 M144 252 L130 196" stroke={apronStrap} strokeWidth="5" strokeLinecap="round" />
+          </g>
+        )}
+        {/* neck */}
+        <rect x="96" y="134" width="28" height="36" rx="8" fill={SKIN_HIM} />
+        {/* ears */}
+        <ellipse cx="74" cy="100" rx="7" ry="11" fill={SKIN_HIM} />
+        <ellipse cx="146" cy="100" rx="7" ry="11" fill={SKIN_HIM} />
+        {/* face */}
+        <ellipse cx="110" cy="96" rx="35" ry="42" fill={SKIN_HIM} />
+        {/* beard */}
+        <path d="M76 96 C 76 128, 88 152, 110 156 C 132 152, 144 128, 144 96 C 140 110, 134 118, 126 120 C 118 112, 102 112, 94 120 C 86 118, 80 110, 76 96 Z" fill="#1f1510" />
+        <path d="M96 116 Q110 108 124 116 Q110 114 96 116 Z" fill="#1f1510" />
+        {/* smile */}
+        <path d="M98 124 Q110 138 122 124 Z" fill="#7a2e26" />
+        <path d="M100 124 L120 124 L118 128 L102 128 Z" fill="#fff" />
+        {/* hair */}
+        {curls.map(([cx, cy, r], i) => <circle key={i} cx={cx} cy={cy} r={r} fill="#1a110c" />)}
+        {curls.slice(0, 7).map(([cx, cy, r], i) => <path key={'h' + i} d={`M${cx - r * 0.5} ${cy - r * 0.2} q${r * 0.4} ${-r * 0.5} ${r * 0.8} 0`} stroke="#3a2a20" strokeWidth="2" fill="none" />)}
+        {/* eyes + glasses */}
+        <Eyes y={-2} happy gap={30} />
+        {[-1, 1].map((s) => <circle key={s} cx={110 + s * 15} cy="90" r="13" fill="rgba(255,255,255,0.12)" stroke={INK} strokeWidth="3.4" />)}
+        <path d="M107 89 q3 -3 6 0" stroke={INK} strokeWidth="3" fill="none" />
+        <path d="M82 88 L76 86 M138 88 L144 86" stroke={INK} strokeWidth="3" />
+        <circle cx="86" cy="106" r="6" fill="#d9786a" opacity="0.35" />
+        <circle cx="134" cy="106" r="6" fill="#d9786a" opacity="0.35" />
+        {children}
+      </g>
+      <Arm side={-1} sleeve={shirt} skin={SKIN_HIM} pose={pose}>{leftProp}</Arm>
+      <Arm side={1} sleeve={shirt} skin={SKIN_HIM} pose={pose}>{rightProp}</Arm>
+    </g>
+  )
+}

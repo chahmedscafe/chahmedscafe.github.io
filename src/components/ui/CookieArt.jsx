@@ -16,7 +16,12 @@ export default function CookieArt({ cookie, size = 160, className = '' }) {
     cookie.toppings.forEach((t) => {
       for (let i = 0; i < t.count; i++) {
         const r = Math.sqrt(rnd()) * 56, a = rnd() * Math.PI * 2
-        chips.push({ x: 100 + Math.cos(a) * r, y: 92 + Math.sin(a) * r * 0.9, s: (6 + rnd() * 5) * t.size, color: t.color, square: t.square, rot: rnd() * 90 })
+        const s = (5 + rnd() * 4) * t.size
+        const pts = Array.from({ length: 6 }, (_, k) => {
+          const ang = (k / 6) * Math.PI * 2 + rnd() * 0.5, rr = s * (0.7 + rnd() * 0.5)
+          return `${(Math.cos(ang) * rr).toFixed(1)},${(Math.sin(ang) * rr * 0.8).toFixed(1)}`
+        }).join(' ')
+        chips.push({ x: 100 + Math.cos(a) * r, y: 92 + Math.sin(a) * r * 0.9, s, pts, color: t.color, square: t.square, rot: rnd() * 90 })
       }
     })
     const cracks = Array.from({ length: 7 }, () => {
@@ -68,10 +73,10 @@ export default function CookieArt({ cookie, size = 160, className = '' }) {
               <rect x={-c.s} y={-c.s * 0.7} width={c.s * 2} height={c.s * 0.45} rx="2" fill="#fff" opacity="0.18" />
             </g>
           ) : (
-            <g key={i}>
-              <ellipse cx={c.x} cy={c.y + 1.5} rx={c.s} ry={c.s * 0.8} fill="#000" opacity="0.18" />
-              <ellipse cx={c.x} cy={c.y} rx={c.s} ry={c.s * 0.8} fill={c.color} />
-              <ellipse cx={c.x - c.s * 0.3} cy={c.y - c.s * 0.3} rx={c.s * 0.35} ry={c.s * 0.25} fill="#fff" opacity="0.28" />
+            <g key={i} transform={`translate(${c.x} ${c.y}) rotate(${c.rot})`}>
+              <polygon points={c.pts} fill="#000" opacity="0.18" transform="translate(0.8 1.4)" />
+              <polygon points={c.pts} fill={c.color} strokeLinejoin="round" stroke={c.color} strokeWidth="1.5" />
+              <polygon points={c.pts} fill="#fff" opacity="0.1" transform={`scale(0.45) translate(${-c.s * 0.5} ${-c.s * 0.5})`} />
             </g>
           ),
         )}

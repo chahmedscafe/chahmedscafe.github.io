@@ -1,9 +1,10 @@
 // ─────────────────────────────────────────────────────────────
 //  Brand settings. To use your real logo, drop the file into
 //  /public/brand/ (e.g. /public/brand/logo.png) and set LOGO_SRC
-//  to './brand/logo.png'. Leave it null to use the built-in badge.
+//  to './brand/logo.png'. Set it to null to use the built-in drawn badge.
 // ─────────────────────────────────────────────────────────────
-export const LOGO_SRC = null
+export const LOGO_SRC = './brand/logo.webp'
+export const LOGO_SMALL = './brand/logo-256.webp'
 
 export const BRAND = {
   name: "ChAhmed's Cafe",

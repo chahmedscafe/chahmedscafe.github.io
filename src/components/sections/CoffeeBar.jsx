@@ -26,9 +26,9 @@ export default function CoffeeBarSection() {
       <div className="sticky">
         <div className="coffee-layout">
           <motion.div className="coffee-head" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ amount: 0.4 }} transition={{ duration: 0.9, ease }}>
-            <p className="eyebrow light">Chapter III · The coffee bar</p>
+            <p className="hand light">now, the coffee bar</p>
             <h2 className="light">Pulled with <em>precision.</em></h2>
-            <p className="lede light">Single-origin beans roasted in small lots, dialled in every morning. Watch the crema bloom and the milk fold into silk.</p>
+            <p className="lede light">Good beans, a patient espresso machine and milk steamed just right. Pick a drink and we'll pour it for you.</p>
           </motion.div>
 
           <div className="featured glass">

@@ -1,20 +1,23 @@
 # ChAhmed's Cafe — Interactive 3D Website
 
-A cinematic, scroll-driven brand experience for **ChAhmed's Cafe**: artisan cookies and specialty coffee.
-Visitors scroll through one continuous 3D café, from an extreme close-up of fresh cookies, to the bakers
-at work, to the coffee bar, and finally the brand and a du'a.
+A scroll-driven, hand-drawn brand experience for **ChAhmed's Cafe**, a family bakery.
+Visitors scroll through one continuous illustrated 2D café: our logo and the two of us with a cookie,
+the bakery, the coffee bar, our brand and du'a, and finally our prayer room and community du'a board.
+The look is rustic and homemade: paper textures, stitched dashed borders, flat colours, no plastic shine.
 
-Built with **React + Vite**, **Three.js / React Three Fiber**, **GSAP ScrollTrigger** and **Framer Motion**.
-All 3D models, textures and cookie/coffee visuals are generated in code, so there are no heavy downloads.
+Built with **React + Vite**, **GSAP ScrollTrigger** and **Framer Motion**. The characters and café are
+SVG illustrations animated with CSS. Only the cookies in the selection carousel are real 3D (**Three.js**),
+with a matte, home-baked finish.
 
 ## The story
 
 | Chapter | What happens |
 | --- | --- |
-| I. Cookies | Extreme close-up of warm chocolate-chip cookies with crumbs and steam. The camera slowly pulls back as you scroll. |
-| II. Our bakers | The full bakery: a baker whisking dough, the owner presenting a tray. On the left, an 8-cookie carousel. Picking one plays the packaging animation: cookie into a kraft bag, cellophane wrap, fold, brown logo sticker. |
-| III. Coffee bar | The camera glides into the coffee bar: a barista pouring milk, another at the espresso machine, live extraction and steam. Choose from 8 drinks, and the featured drink (and the cup on the 3D counter) updates. |
+| I. Welcome | Our logo, the two of us holding a cookie and waving, and a big close-up cookie. Scrolling shrinks it away into the café. |
+| II. Our bakers | The bakery: her whisking dough, him holding a tray of cookies (the tray shows the cookie you picked). On the left, a carousel of 8 cookies in 3D. Picking one plays the packaging animation: cookie into a kraft bag, cellophane wrap, fold, logo sticker. |
+| III. Coffee bar | The camera pans to the coffee bar: her pouring milk, him at the espresso machine. Choose from 8 drinks; the featured drink and the cup on the bar update. |
 | IV. Barakah | The logo and the du'a in Arabic with its English translation. |
+| V. Prayer room | Our small prayer room and the community du'a board. Visitors can write a du'a, pin it to the board (it appears on the board in the scene) and say ameen. For the demo, notes are saved in the visitor's own browser; a real shared board needs a small backend. |
 
 Everything is functional: the carousel, packaging, coffee menu, "Add to order", the order drawer (demo checkout)
 and chapter navigation.
@@ -71,12 +74,14 @@ The Vite config uses `base: './'`, so the site works under any repository name w
 
 | What | Where |
 | --- | --- |
-| **Your real logo** | Put the file in `public/brand/` (e.g. `public/brand/logo.png`) and set `LOGO_SRC = './brand/logo.png'` in `src/data/brand.js`. Every logo on the site (nav, hero, sticker, wall sign, finale) switches over. |
+| **Logo** | `public/brand/logo.webp` (and the smaller `logo-256.webp`), set in `src/data/brand.js`. Replace the files to update every logo on the site (nav, hero, bag sticker, wall frame, finale). |
 | Cookie names, descriptions, colours, prices | `src/data/cookies.js` |
 | Coffee menu, descriptions, layers, prices | `src/data/coffees.js` (prices in `src/components/sections/CoffeeBar.jsx`) |
 | Brand colours and fonts | CSS variables at the top of `src/styles/global.css` |
-| Camera path through the café | `KEYS` in `src/components/three/CameraRig.jsx` |
-| Characters (clothes, hijab, beard, glasses) | Props on `<Person>` in `Bakery.jsx` and `CoffeeBar.jsx` |
+| Camera path through the café | `DESKTOP` / `MOBILE` keyframes in `src/components/world/camera.js` |
+| The two characters | `src/components/world/Characters.jsx` (poses and animations in `global.css`) |
+| Café scenery | `src/components/world/World.jsx` and `Props.jsx` |
+| Sample du'a notes | `SAMPLE_NOTES` in `src/store/useCafe.js` |
 
 ## Project structure
 
@@ -88,15 +93,17 @@ src/
   data/                      brand, cookies, coffees
   components/
     ScrollDirector.jsx       GSAP ScrollTrigger → camera chapter + parallax
-    sections/                Hero, Bakers, CoffeeBar, Finale (HTML overlays)
-    ui/                      Logo, CookieArt, CoffeeArt, PackagingStage, Carousel, Nav, Loader
-    three/                   Scene, CameraRig, Room, Bakery, CoffeeBar, Person, Cookie3D, Steam, textures
+    world/                   the illustrated 2D café, characters, props, camera path
+    sections/                Hero, Bakers, CoffeeBar, Finale, Community (HTML overlays)
+    ui/                      Logo, CookieArt, CoffeeArt, Cookie3DThumb, PackagingStage, Carousel, Nav, Loader
+    three/                   cookieRenderer (one WebGL renderer for all 3D cookies), procedural textures
 ```
 
 ## Performance and accessibility
 
-- Procedural textures and instanced meshes keep the download small (about 400 KB gzipped JS).
-- Lower pixel ratio, no shadows and fewer lights/particles on phones; adaptive resolution under load.
-- `prefers-reduced-motion` is respected: idle animations stop, the camera snaps instead of gliding,
-  and the packaging animation jumps straight to the sealed bag.
+- The café is vector art (no image downloads apart from the logo); one small WebGL renderer draws all
+  3D cookies and copies them into each card, and only while the cards are on screen.
+- Separate camera framing for phones, with panels laid out for portrait screens.
+- `prefers-reduced-motion` is respected: character and scenery animations stop, the camera snaps
+  instead of gliding, and the packaging animation jumps straight to the sealed bag.
 - Keyboard-accessible controls with visible focus, `Esc` closes the order drawer.

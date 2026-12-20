@@ -15,9 +15,9 @@ export default function Finale() {
           <motion.div className="finale-brand" initial={{ opacity: 0, scale: 0.85, rotate: -12 }} whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
             viewport={{ amount: 0.5 }} transition={{ duration: 1.6, ease }}>
             <div className="finale-logo-glow" />
-            <Logo size={260} className="finale-logo" />
+            <Logo size={300} className="finale-logo" />
             <p className="finale-name">ChAhmed's Cafe</p>
-            <p className="finale-tag">Artisan cookies · Specialty coffee</p>
+            <p className="finale-tag">Family bakery · Cookies &amp; coffee</p>
           </motion.div>
           <div className="finale-dua">
             <p className="dua-ar" lang="ar" dir="rtl">
@@ -36,11 +36,6 @@ export default function Finale() {
             </motion.p>
           </div>
         </div>
-        <footer className="footer">
-          <span>© {new Date().getFullYear()} ChAhmed's Cafe</span>
-          <span>Baked with love &amp; barakah</span>
-          <a href="#cookies">Back to the top ↑</a>
-        </footer>
       </div>
     </section>
   )

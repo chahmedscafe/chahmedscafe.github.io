@@ -48,15 +48,6 @@ export default function ScrollDirector() {
           scrollTrigger: { trigger: el.closest('[data-chapter]'), start: 'top top', end: 'bottom top', scrub: true },
         })
       })
-      // hero copy fades as the camera pulls out
-      gsap.to('.hero-copy, .hero-detail', {
-        opacity: 0, filter: 'blur(6px)', ease: 'none',
-        scrollTrigger: { trigger: '.chapter-hero', start: '35% top', end: '75% top', scrub: true },
-      })
-      gsap.to('.hero-vignette', {
-        opacity: 0, ease: 'none',
-        scrollTrigger: { trigger: '.chapter-hero', start: 'top top', end: '60% top', scrub: true },
-      })
       gsap.fromTo('.finale-veil', { opacity: 0 }, {
         opacity: 1, ease: 'none',
         scrollTrigger: { trigger: '.chapter-finale', start: 'top bottom', end: 'top top', scrub: true },

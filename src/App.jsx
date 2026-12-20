@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from 'react'
+import { useEffect } from 'react'
 import { MotionConfig } from 'framer-motion'
 import Loader from './components/ui/Loader'
 import Nav from './components/ui/Nav'
@@ -7,9 +7,9 @@ import Hero from './components/sections/Hero'
 import Bakers from './components/sections/Bakers'
 import CoffeeBarSection from './components/sections/CoffeeBar'
 import Finale from './components/sections/Finale'
+import Community from './components/sections/Community'
+import World from './components/world/World'
 import { useCafe } from './store/useCafe'
-
-const Scene = lazy(() => import('./components/three/Scene'))
 
 export default function App() {
   const setEnv = useCafe((s) => s.setEnv)
@@ -27,11 +27,7 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <Loader />
-      <div className="scene-wrap" aria-hidden="true">
-        <Suspense fallback={null}>
-          <Scene />
-        </Suspense>
-      </div>
+      <World />
       <div className="grain" aria-hidden="true" />
       <Nav />
       <main>
@@ -39,6 +35,7 @@ export default function App() {
         <Bakers />
         <CoffeeBarSection />
         <Finale />
+        <Community />
       </main>
       <ScrollDirector />
     </MotionConfig>
