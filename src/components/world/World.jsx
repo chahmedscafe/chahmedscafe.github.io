@@ -1,5 +1,5 @@
 import { memo, useEffect, useRef } from 'react'
-import { Her, Him } from './Characters'
+import { Her, Him, SketchFilters } from './Characters'
 import { Bowl, Cup, HangingLamp, INK, Jar, KraftBag, MiniCookie, Pitcher, Plant, Steam, Tray, Whisk } from './Props'
 import { COFFEES } from '../../data/coffees'
 import { COOKIES } from '../../data/cookies'
@@ -170,7 +170,7 @@ function DuaBoardWorld({ x, y }) {
     let cur = ''
     for (const w of words) { if ((cur + ' ' + w).trim().length > 16) { lines.push(cur.trim()); cur = w } else cur += ' ' + w }
     if (cur.trim()) lines.push(cur.trim())
-    return lines.slice(0, 4)
+    return lines.length > 3 ? [...lines.slice(0, 2), lines[2] + '…'] : lines
   }
   return (
     <g transform={`translate(${x} ${y})`}>
@@ -185,7 +185,7 @@ function DuaBoardWorld({ x, y }) {
           <g key={n.id} transform={`translate(${nx} ${ny}) rotate(${((i * 37) % 11) - 5})`}>
             <rect x="-66" y="-62" width="132" height="132" fill={colors[i % colors.length]} stroke="rgba(43,24,14,0.25)" />
             <circle cx="0" cy="-56" r="7" fill={i % 2 ? '#b8452f' : '#3f6b5a'} {...line} strokeWidth="1.5" />
-            {wrap(n.text).map((l, j) => <text key={j} x="0" y={-26 + j * 24} textAnchor="middle" className="chalk-ink" fontSize="21" fill={INK}>{l}</text>)}
+            {wrap(n.text).map((l, j) => <text key={j} x="0" y={-22 + j * 24} textAnchor="middle" className="chalk-ink" fontSize="21" fill={INK}>{l}</text>)}
             <text x="0" y="58" textAnchor="middle" className="chalk-ink" fontSize="17" fill="#7a5a40">— {n.name.slice(0, 16)}</text>
           </g>
         )
@@ -210,7 +210,7 @@ const MainLayer = memo(function MainLayer({ coffee, cookie }) {
       <HangingLamp x={1180} len={130} />
       <Her x={700} y={830} scale={1.5} pose="whisk" rightProp={<Whisk />} />
       <Him x={1060} y={845} scale={1.5} pose="tray" apron="#e7d3b3" apronStrap="#a8865e">
-        <Tray x={110} y={284} cookies={[COOKIES[1].dough, cookie.dough, COOKIES[2].dough, COOKIES[4].dough]} />
+        <Tray x={110} y={262} cookies={[COOKIES[1].dough, cookie.dough, COOKIES[2].dough, COOKIES[4].dough]} />
       </Him>
       <Counter x={220} w={1260} />
       <Bowl x={690} y={636} w={150} />
@@ -326,6 +326,7 @@ const FrontLayer = memo(function FrontLayer() {
 export default function World() {
   const back = useRef(), main = useRef(), front = useRef()
   const coffeeId = useCafe((s) => s.coffeeId)
+  const reduced = useCafe((s) => s.reducedMotion)
   const cookieId = useCafe((s) => s.cookieId)
   const coffee = COFFEES.find((c) => c.id === coffeeId) || COFFEES[0]
   const cookie = COOKIES.find((c) => c.id === cookieId) || COOKIES[0]
@@ -360,6 +361,7 @@ export default function World() {
 
   return (
     <div className="world" aria-hidden="true">
+      <SketchFilters still={reduced} />
       <div className="layer" ref={back}><BackWall /></div>
       <div className="layer" ref={main}><MainLayer coffee={coffee} cookie={cookie} /></div>
       <div className="layer" ref={front}><FrontLayer /></div>

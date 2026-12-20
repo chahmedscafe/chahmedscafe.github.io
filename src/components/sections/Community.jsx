@@ -24,7 +24,7 @@ export default function Community() {
         <div className="community">
           <motion.div className="community-intro paper-card" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ amount: 0.4 }} transition={{ duration: 0.9, ease }}>
             <p className="hand">a quiet corner</p>
-            <h2>A small prayer room, <em>and a board for du'a.</em></h2>
+            <h2>A small prayer room and a board for du'a</h2>
             <p className="lede">We have a small prayer room at the back, so you can pray on time and come back to a warm coffee. Next to it is our community du'a board: write a du'a, pin it up, and anyone passing by can say ameen.</p>
             <form className="dua-form" onSubmit={submit}>
               <label htmlFor="dua-text" className="sr-only">Your du'a</label>

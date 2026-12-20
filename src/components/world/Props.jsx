@@ -17,8 +17,8 @@ export function MiniCookie({ x, y, r = 18, dough = '#c98a4b', chip = '#3a1d0e', 
 
 export function Whisk() {
   return (
-    <g transform="translate(158 300) rotate(-20)">
-      <rect x="-4" y="-6" width="8" height="40" rx="4" fill="#8a5a30" />
+    <g transform="translate(158 296) rotate(-90)">
+      <rect x="-4" y="-10" width="8" height="40" rx="4" fill="#8a5a30" stroke={INK} strokeWidth="1.6" />
       {[0, 1, 2].map((i) => (
         <ellipse key={i} cx="0" cy="58" rx={6 + i * 4} ry="26" fill="none" stroke="#9aa2a6" strokeWidth="2.4" />
       ))}
@@ -50,7 +50,7 @@ export function Tray({ x, y, cookies = ['#c98a4b', '#5a3322', '#9e2b2b', '#c27a3
 
 export function Pitcher() {
   return (
-    <g transform="translate(176 282)">
+    <g transform="translate(166 300) rotate(85)">
       <g className="tilt" style={{ transformOrigin: '0px 10px' }}>
         <path d="M-18 -8 L18 -8 L22 40 L-22 40 Z" fill="#c9cdd0" {...line} />
         <path d="M18 -8 L30 -16 L22 0" fill="#c9cdd0" {...line} />

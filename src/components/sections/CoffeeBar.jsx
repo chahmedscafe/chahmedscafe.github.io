@@ -27,7 +27,7 @@ export default function CoffeeBarSection() {
         <div className="coffee-layout">
           <motion.div className="coffee-head" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ amount: 0.4 }} transition={{ duration: 0.9, ease }}>
             <p className="hand light">now, the coffee bar</p>
-            <h2 className="light">Pulled with <em>precision.</em></h2>
+            <h2 className="light">Pulled slowly, poured with care</h2>
             <p className="lede light">Good beans, a patient espresso machine and milk steamed just right. Pick a drink and we'll pour it for you.</p>
           </motion.div>
 
@@ -49,7 +49,7 @@ export default function CoffeeBarSection() {
                   <div className="featured-buy">
                     <span className="price">£{PRICES[coffee.id].toFixed(2)}</span>
                     <button className="btn btn-primary" onClick={() => { addToBag({ type: 'coffee', id: coffee.id, name: coffee.name, price: PRICES[coffee.id] }); setAdded(coffee.id) }}>
-                      {added === coffee.id ? 'Added ✓ Add another' : 'Add to order'}
+                      {added === coffee.id ? 'Added, add another' : 'Add to order'}
                     </button>
                   </div>
                 </div>

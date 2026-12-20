@@ -31,7 +31,7 @@ export default function Bakers() {
           <div className="panel panel-left glass">
             <motion.div {...reveal}>
               <p className="hand">choose your favourite</p>
-              <h2>Eight cookies, <em>one oven.</em></h2>
+              <h2>Eight cookies, one oven</h2>
             </motion.div>
             <PackagingStage />
             <Rail label="Cookie varieties" className="cookie-rail">
@@ -43,7 +43,7 @@ export default function Bakers() {
           <div className="panel panel-right">
             <motion.div className="overlay-card" {...reveal}>
               <p className="hand light">the two of us, behind every cookie</p>
-              <h2 className="light">Mixed by hand,<br /><em>every single morning.</em></h2>
+              <h2 className="light">Mixed by hand, every morning</h2>
             </motion.div>
             <div className="quality">
               {[

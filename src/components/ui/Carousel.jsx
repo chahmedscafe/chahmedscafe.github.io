@@ -26,8 +26,8 @@ export function Rail({ label, children, className = '' }) {
 export function TiltCard({ selected, onSelect, children, label, className = '' }) {
   const x = useMotionValue(0)
   const y = useMotionValue(0)
-  const rx = useSpring(useTransform(y, [-0.5, 0.5], [14, -14]), { stiffness: 200, damping: 18 })
-  const ry = useSpring(useTransform(x, [-0.5, 0.5], [-16, 16]), { stiffness: 200, damping: 18 })
+  const rx = useSpring(useTransform(y, [-0.5, 0.5], [6, -6]), { stiffness: 200, damping: 18 })
+  const ry = useSpring(useTransform(x, [-0.5, 0.5], [-7, 7]), { stiffness: 200, damping: 18 })
   return (
     <motion.button
       type="button"
@@ -42,7 +42,7 @@ export function TiltCard({ selected, onSelect, children, label, className = '' }
         y.set((e.clientY - r.top) / r.height - 0.5)
       }}
       onPointerLeave={() => { x.set(0); y.set(0) }}
-      whileTap={{ scale: 0.96 }}
+      whileTap={{ scale: 0.98 }}
       style={{ rotateX: rx, rotateY: ry }}
     >
       {children}

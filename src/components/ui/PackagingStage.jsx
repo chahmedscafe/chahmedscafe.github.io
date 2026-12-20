@@ -80,7 +80,7 @@ export default function PackagingStage() {
                 initial={reducedMotion ? { opacity: 0 } : { scale: 2.6, rotate: -50, opacity: 0, y: -60 }}
                 animate={{ scale: 1, rotate: -8, opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                transition={{ type: 'spring', stiffness: 380, damping: 18, mass: 0.7 }}>
+                transition={{ type: 'spring', stiffness: 420, damping: 30, mass: 0.7 }}>
                 <Logo size={66} />
               </motion.div>
             )}
@@ -98,7 +98,7 @@ export default function PackagingStage() {
             <p className="price">£{cookie.price.toFixed(2)}</p>
             <div className="pack-actions">
               <button className="btn btn-primary" onClick={() => { addToBag({ type: 'cookie', id: cookie.id, name: cookie.name, price: cookie.price }); setAdded(true) }}>
-                {added ? 'Added ✓ Add another' : 'Add to order'}
+                {added ? 'Added, add another' : 'Add to order'}
               </button>
               <button className="btn btn-ghost" onClick={() => chooseCookie(cookie.id)}>Pack again</button>
             </div>

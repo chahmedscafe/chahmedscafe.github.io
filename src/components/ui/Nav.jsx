@@ -75,7 +75,7 @@ export default function Nav() {
               {placed ? (
                 <div className="drawer-empty">
                   <Logo size={90} />
-                  <p><strong>JazakAllahu khayran!</strong></p>
+                  <p><strong>JazakAllahu khayran</strong></p>
                   <p>This is a demo, so no order was sent, but this is where checkout would happen.</p>
                 </div>
               ) : grouped.length === 0 ? (
