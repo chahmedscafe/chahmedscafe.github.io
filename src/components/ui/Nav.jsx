@@ -55,11 +55,24 @@ export default function Nav() {
             <a key={href} href={href} className={active === i ? 'active' : ''}>{label}</a>
           ))}
         </nav>
+        <div className="nav-actions">
+        <a className="book-btn" href="storybook/" aria-label="Open our recipe book" title="Our recipe book">
+          <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+            <path d="M7 5.5h17.5a1.5 1.5 0 0 1 1.5 1.5v20a1.5 1.5 0 0 1-1.5 1.5H7.5A2.5 2.5 0 0 1 5 26V7.5a2 2 0 0 1 2-2Z" fill="#7b3a20" stroke="#3a2418" strokeWidth="1.6" strokeLinejoin="round" />
+            <path d="M5 25.5a2.5 2.5 0 0 1 2.5-2.5H26" fill="none" stroke="#3a2418" strokeWidth="1.6" />
+            <path d="M7.5 23h18.5v5.5H7.5A2.5 2.5 0 0 1 7.5 23Z" fill="#fbf3e2" stroke="#3a2418" strokeWidth="1.6" strokeLinejoin="round" />
+            <path d="M9 5.5v17.5" stroke="#5a2412" strokeWidth="1.6" />
+            <rect x="12" y="9" width="10.5" height="9" rx="4.5" fill="none" stroke="#c9973f" strokeWidth="1.5" />
+            <circle cx="17.25" cy="13.5" r="1.6" fill="#c9973f" />
+          </svg>
+          <span>Recipe book</span>
+        </a>
         <button className="bag-btn" onClick={() => { setOpen(true); setPlaced(false) }} aria-label={`Open your order, ${bag.length} items`}>
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.6"><path d="M5 8h14l-1.2 12H6.2L5 8Z" /><path d="M9 8V6a3 3 0 0 1 6 0v2" /></svg>
           <span>Order</span>
           <motion.b key={bag.length} initial={{ scale: 1.6 }} animate={{ scale: 1 }}>{bag.length}</motion.b>
         </button>
+        </div>
         <div className="nav-progress"><span ref={bar} /></div>
       </header>
 
