@@ -17,11 +17,12 @@ export default function App() {
   useEffect(() => {
     const rm = window.matchMedia('(prefers-reduced-motion: reduce)')
     const mob = window.matchMedia('(max-width: 820px), (pointer: coarse)')
-    const update = () => setEnv({ reducedMotion: rm.matches, isMobile: mob.matches })
+    const short = window.matchMedia('(max-height: 780px)')
+    const update = () => setEnv({ reducedMotion: rm.matches, isMobile: mob.matches, isShort: short.matches })
     update()
-    rm.addEventListener('change', update)
-    mob.addEventListener('change', update)
-    return () => { rm.removeEventListener('change', update); mob.removeEventListener('change', update) }
+    const qs = [rm, mob, short]
+    qs.forEach((q) => q.addEventListener('change', update))
+    return () => qs.forEach((q) => q.removeEventListener('change', update))
   }, [setEnv])
 
   return (

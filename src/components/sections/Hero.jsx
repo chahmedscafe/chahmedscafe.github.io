@@ -18,9 +18,9 @@ export default function Hero() {
     const clamp = (v) => Math.min(1, Math.max(0, v))
     const tick = () => {
       const c = scroll.chapter
-      const b = clamp(c / 0.32) // the cookie breaks first…
+      const b = clamp(c / 0.22) // the cookie breaks first…
       const e = b * b * (3 - 2 * b)
-      const h = clamp((c - 0.34) / 0.55) // …then everything shrinks into the café
+      const h = clamp((c - 0.2) / 0.32) // …then everything shrinks into the café
       if (left.current) left.current.style.transform = `translate(${(-e * 7).toFixed(2)}%, ${(e * 4).toFixed(2)}%) rotate(${(-e * 9).toFixed(2)}deg)`
       if (right.current) right.current.style.transform = `translate(${(e * 8).toFixed(2)}%, ${(-e * 2).toFixed(2)}%) rotate(${(e * 8).toFixed(2)}deg)`
       if (crumbs.current) {

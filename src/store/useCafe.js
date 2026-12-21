@@ -24,6 +24,7 @@ export const useCafe = create((set, get) => ({
   ready: false,
   reducedMotion: false,
   isMobile: false,
+  isShort: false,
   cookieId: 'classic',
   packing: 0, // increments every time a new packaging animation starts
   coffeeId: 'latte',

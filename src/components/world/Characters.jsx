@@ -6,7 +6,6 @@
 const SKIN_HER = '#f2c6a4'
 const SKIN_HIM = '#d49a74'
 const HIJAB = '#7c2f24'
-const HIJAB_DARK = '#5f2119'
 const NAVY = '#24324f'
 export const INK = '#3a2418'
 const ink = { stroke: INK, strokeWidth: 2.6, strokeLinejoin: 'round', strokeLinecap: 'round' }
@@ -76,8 +75,8 @@ export function Her({ x = 0, y = 0, scale = 1, pose = 'hold', apron = '#d9c3a0',
     <g transform={`translate(${x} ${y}) scale(${scale}) translate(-110 -440)`}>
       <g className={`character her pose-${pose}`} filter="url(#sketch)">
         <g className="sway" style={{ transformOrigin: '110px 440px' }}>
-          {/* hijab back drape */}
-          <path d="M110 22 C 52 22, 36 82, 40 140 C 42 190, 30 240, 34 300 L 186 300 C 190 240, 178 190, 180 140 C 184 82, 168 22, 110 22 Z" fill={HIJAB_DARK} {...ink} />
+          {/* hijab: falls from the head onto the shoulders, nothing longer behind */}
+          <path d="M110 32 C 72 32, 60 70, 62 118 C 63 150, 58 172, 60 190 L 160 190 C 162 172, 157 150, 158 118 C 160 70, 148 32, 110 32 Z" fill={HIJAB} {...ink} />
           {/* blouse */}
           <path d="M52 182 Q110 158 168 182 L 178 440 L 42 440 Z" fill="#f5ecdf" {...ink} />
           <path d="M110 196 L110 440" {...thin} opacity="0.5" />
