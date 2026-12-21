@@ -48,31 +48,14 @@ npm run preview
 
 ## Publish on GitHub Pages
 
-### Option A: automatic (recommended)
+The live site is at **https://chahmeds-ai.github.io/chahmeds-cafe/**.
 
-1. Create a new repository on GitHub (for example `chahmeds-cafe`) and push this folder to its `main` branch:
-   ```bash
-   git init
-   git add .
-   git commit -m "ChAhmed's Cafe website"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/chahmeds-cafe.git
-   git push -u origin main
-   ```
-2. On GitHub, open **Settings → Pages** and set **Source** to **GitHub Actions**.
-3. The included workflow (`.github/workflows/deploy.yml`) builds and deploys on every push to `main`.
-   Your site will be live at `https://<your-username>.github.io/chahmeds-cafe/`.
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes `dist/`
+to the `gh-pages` branch. GitHub Pages serves that branch (Settings → Pages → Deploy from a branch → `gh-pages`).
+
+You can also publish by hand with `npm run deploy`, which does the same thing from your computer.
 
 > GitHub Pages is free for public repositories. Private repositories need a paid GitHub plan for Pages.
-
-### Option B: one command
-
-```bash
-npm run deploy
-```
-
-This builds the site and pushes `dist/` to a `gh-pages` branch. Then set **Settings → Pages → Source**
-to "Deploy from a branch" → `gh-pages`.
 
 The Vite config uses `base: './'`, so the site works under any repository name without changes.
 
