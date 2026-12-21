@@ -1,7 +1,7 @@
 name: Deploy to GitHub Pages
 
 # Builds the site and publishes dist/ to the gh-pages branch.
-# GitHub Pages serves that branch at https://chahmeds-ai.github.io/chahmeds-cafe/
+# GitHub Pages serves that branch at https://chahmedscafe.github.io/
 on:
   push:
     branches: [main]

@@ -48,7 +48,7 @@ npm run preview
 
 ## Publish on GitHub Pages
 
-The live site is at **https://chahmeds-ai.github.io/chahmeds-cafe/**.
+The live site is at **https://chahmedscafe.github.io/**.
 
 Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes `dist/`
 to the `gh-pages` branch. GitHub Pages serves that branch (Settings → Pages → Deploy from a branch → `gh-pages`).
