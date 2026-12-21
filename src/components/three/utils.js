@@ -1,15 +1,8 @@
 import * as THREE from 'three'
 
 // ── Small deterministic helpers ─────────────────────────────
-export function seeded(seed = 1) {
-  let a = typeof seed === 'string' ? [...seed].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7) : seed
-  return () => {
-    a |= 0; a = (a + 0x6d2b79f5) | 0
-    let t = Math.imul(a ^ (a >>> 15), 1 | a)
-    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296
-  }
-}
+export { seeded } from '../../utils/seeded'
+import { seeded } from '../../utils/seeded'
 
 const hash = (x, y) => {
   const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453

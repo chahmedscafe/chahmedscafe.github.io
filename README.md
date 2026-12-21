@@ -96,3 +96,22 @@ src/
 - `prefers-reduced-motion` is respected: character and scenery animations stop, the camera snaps
   instead of gliding, and the packaging animation jumps straight to the sealed bag.
 - Keyboard-accessible controls with visible focus, `Esc` closes the order drawer.
+
+## The storybook version (`/storybook/`)
+
+A second, separate version of the site lives in `storybook/` and is published at
+**https://chahmedscafe.github.io/storybook/**. It opens as a closed recipe book, then a tiled
+doorway, then an illustrated café room where every object opens a page of the recipe book:
+cookies, chai, banana bread and cupcakes, the full recipe library (search + spice shelf),
+the "vote for the next bake" noticeboard, the letterbox newsletter form and the members-only
+du'a corner.
+
+- Run it locally: `npm run dev:storybook`
+- Recipes: `storybook/src/data/recipes.js`
+- Newsletter: set `LETTERBOX_ENDPOINT` in `storybook/src/components/sections/Letter.jsx` to a
+  form service URL (for example Formspree or Buttondown). Until then nothing is sent.
+- Du'a corner: the member key is checked against `KEY_HASH` (a SHA-256 hash) in
+  `storybook/src/components/sections/Dua.jsx`. This is a friendly gate in the browser, not real
+  security; real member accounts need a sign-in service such as Supabase or Firebase.
+- Votes, pinned ideas and du'as are saved in each visitor's own browser until a shared
+  backend is added.

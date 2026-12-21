@@ -1,5 +1,5 @@
 import { useId, useMemo } from 'react'
-import { seeded } from '../three/utils'
+import { seeded } from '../../utils/seeded'
 
 // A sculpted, lit cookie drawn in SVG: thick baked side, domed top,
 // cracks and toppings that catch the light. Used in the carousel + bag.
