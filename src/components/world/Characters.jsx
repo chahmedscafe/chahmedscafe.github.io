@@ -58,10 +58,10 @@ function Arm({ side, sleeve, skin, pose, children, cuff }) {
   const s = side < 0 ? 'l' : 'r'
   return (
     <g className={`arm arm-${s} pose-${pose}`} style={{ transformOrigin: `${sx}px 182px` }}>
-      <path d={`M${sx - 15} 178 Q${sx - 17} 210 ${sx - 13} 244 L${sx + 13} 244 Q${sx + 17} 210 ${sx + 15} 178 Z`} fill={sleeve} {...ink} />
+      <path d={`M${sx - 15} 188 Q${sx - 16} 174 ${sx} 172 Q${sx + 16} 174 ${sx + 15} 188 Q${sx + 17} 216 ${sx + 13} 240 Q${sx} 252 ${sx - 13} 240 Q${sx - 17} 216 ${sx - 15} 188 Z`} fill={sleeve} {...ink} />
       <g className={`fore fore-${s} pose-${pose}`} style={{ transformOrigin: `${sx}px 238px` }}>
-        <path d={`M${sx - 13} 236 Q${sx - 14} 262 ${sx - 11} 286 L${sx + 11} 286 Q${sx + 14} 262 ${sx + 13} 236 Z`} fill={sleeve} {...ink} />
-        {cuff && <rect x={sx - 12} y="278" width="24" height="9" rx="3" fill={cuff} {...ink} strokeWidth="1.6" />}
+        <path d={`M${sx - 13} 242 Q${sx} 230 ${sx + 13} 242 Q${sx + 14} 266 ${sx + 11} 284 Q${sx} 292 ${sx - 11} 284 Q${sx - 14} 266 ${sx - 13} 242 Z`} fill={sleeve} {...ink} />
+        {cuff && <rect x={sx - 12} y="278" width="24" height="9" rx="4.5" fill={cuff} {...ink} strokeWidth="1.6" />}
         <ellipse cx={sx} cy="296" rx="12" ry="13" fill={skin} {...ink} />
         <path d={`M${sx - 6} 290 q6 4 12 0`} {...thin} />
         {children}
@@ -78,14 +78,14 @@ export function Her({ x = 0, y = 0, scale = 1, pose = 'hold', apron = '#d9c3a0',
           {/* hijab: falls from the head onto the shoulders, nothing longer behind */}
           <path d="M110 32 C 72 32, 60 70, 62 118 C 63 150, 58 172, 60 190 L 160 190 C 162 172, 157 150, 158 118 C 160 70, 148 32, 110 32 Z" fill={HIJAB} {...ink} />
           {/* blouse */}
-          <path d="M52 182 Q110 158 168 182 L 178 440 L 42 440 Z" fill="#f5ecdf" {...ink} />
+          <path d="M60 186 C 78 166, 142 166, 160 186 C 172 198, 174 232, 174 280 C 176 350, 180 400, 176 426 Q 174 440 160 440 L 60 440 Q 46 440 44 426 C 40 400, 44 350, 46 280 C 46 232, 48 198, 60 186 Z" fill="#f5ecdf" {...ink} />
           <path d="M110 196 L110 440" {...thin} opacity="0.5" />
           {[232, 264].map((by) => <circle key={by} cx="118" cy={by} r="3.2" fill="#e4d6c2" {...ink} strokeWidth="1.4" />)}
           <path d="M60 300 q8 40 4 90 M160 300 q-8 40 -4 90" {...thin} opacity="0.35" />
           {apron && (
             <g>
-              <path d="M70 250 L150 250 L160 440 L60 440 Z" fill={apron} {...ink} />
-              <path d="M70 250 L150 250 L160 440 L60 440 Z" fill="url(#hatch)" opacity="0.5" />
+              <path d="M76 250 Q110 244 144 250 Q152 252 152 262 L 158 424 Q 158 438 144 438 L 76 438 Q 62 438 62 424 L 68 262 Q 68 252 76 250 Z" fill={apron} {...ink} />
+              <path d="M76 250 Q110 244 144 250 Q152 252 152 262 L 158 424 Q 158 438 144 438 L 76 438 Q 62 438 62 424 L 68 262 Q 68 252 76 250 Z" fill="url(#hatch)" opacity="0.5" />
               <path d="M76 258 L144 258" stroke={apronStrap} strokeWidth="2.4" strokeDasharray="5 4" />
               <path d="M80 250 L92 196 M140 250 L128 196" stroke={apronStrap} strokeWidth="5" strokeLinecap="round" />
               <rect x="92" y="292" width="36" height="26" rx="4" fill="none" stroke={apronStrap} strokeWidth="2.2" strokeDasharray="4 3" />
@@ -123,15 +123,15 @@ export function Him({ x = 0, y = 0, scale = 1, pose = 'hold', apron = '#c4864a',
     <g transform={`translate(${x} ${y}) scale(${scale}) translate(-110 -440)`}>
       <g className={`character him pose-${pose}`} filter="url(#sketch)">
         <g className="sway alt" style={{ transformOrigin: '110px 440px' }}>
-          <path d="M44 186 Q110 160 176 186 L 186 440 L 34 440 Z" fill={shirt} {...ink} />
+          <path d="M54 190 C 74 166, 146 166, 166 190 C 180 204, 184 240, 184 290 C 186 360, 188 410, 184 426 Q 182 440 168 440 L 52 440 Q 38 440 36 426 C 32 410, 34 360, 36 290 C 36 240, 40 204, 54 190 Z" fill={shirt} {...ink} />
           <path d="M110 178 L110 440" stroke="rgba(0,0,0,0.25)" strokeWidth="2" />
           {[216, 248, 280].map((by) => <circle key={by} cx="110" cy={by} r="3" fill="#e9e4da" />)}
-          <rect x="128" y="214" width="26" height="22" rx="3" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="1.6" />
-          <path d="M86 168 L110 196 L100 206 L78 180 Z M134 168 L110 196 L120 206 L142 180 Z" fill="#f4f1ea" {...ink} strokeWidth="2" />
+          <rect x="128" y="214" width="26" height="22" rx="7" fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="1.6" />
+          <path d="M86 168 Q100 180 110 196 Q106 204 100 206 Q86 196 78 180 Q80 170 86 168 Z M134 168 Q120 180 110 196 Q114 204 120 206 Q134 196 142 180 Q140 170 134 168 Z" fill="#f4f1ea" {...ink} strokeWidth="2" />
           {apron && (
             <g>
-              <path d="M66 252 L154 252 L164 440 L56 440 Z" fill={apron} {...ink} />
-              <path d="M66 252 L154 252 L164 440 L56 440 Z" fill="url(#hatch)" opacity="0.45" />
+              <path d="M72 252 Q110 246 148 252 Q156 254 156 264 L 162 424 Q 162 438 148 438 L 72 438 Q 58 438 58 424 L 64 264 Q 64 254 72 252 Z" fill={apron} {...ink} />
+              <path d="M72 252 Q110 246 148 252 Q156 254 156 264 L 162 424 Q 162 438 148 438 L 72 438 Q 58 438 58 424 L 64 264 Q 64 254 72 252 Z" fill="url(#hatch)" opacity="0.45" />
               <path d="M72 260 L148 260" stroke={apronStrap} strokeWidth="2.4" strokeDasharray="5 4" />
               <path d="M76 252 L90 196 M144 252 L130 196" stroke={apronStrap} strokeWidth="5" strokeLinecap="round" />
             </g>

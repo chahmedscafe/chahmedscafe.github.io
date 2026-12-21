@@ -140,22 +140,16 @@ const BackWall = memo(function BackWall() {
 })
 
 /* ───────────────────────── main layer ───────────────────────── */
-function Counter({ x, w, top = 640, wood = '#9a6438', front = '#b87c4a', tiles = false }) {
-  const planks = Math.floor(w / 90)
+function Counter({ x, w, top = 640, wood = '#9a6438', front = '#b87c4a' }) {
+  const h = 900 - top
   return (
     <g>
-      <rect x={x} y={top} width={w} height={900 - top} fill={front} {...line} />
-      {tiles
-        ? Array.from({ length: Math.floor(w / 60) }, (_, i) => Array.from({ length: 4 }, (_, j) => (
-          <rect key={`${i}-${j}`} x={x + 8 + i * 60} y={top + 40 + j * 56} width="52" height="48" rx="6" fill={(i + j) % 2 ? '#c96f45' : '#d98a5b'} opacity="0.9" />
-        )))
-        : Array.from({ length: planks }, (_, i) => (
-          <g key={i}>
-            <line x1={x + (i + 1) * (w / planks)} y1={top + 30} x2={x + (i + 1) * (w / planks)} y2="900" stroke="#8a5a30" strokeWidth="3" />
-            <circle cx={x + i * (w / planks) + 16} cy={top + 60} r="3" fill="#6b4126" />
-            <circle cx={x + i * (w / planks) + 16} cy={860} r="3" fill="#6b4126" />
-          </g>
-        ))}
+      <rect x={x} y={top} width={w} height={h} fill={front} {...line} />
+      {/* tiled front panel with terracotta trim and a wooden kick board */}
+      <rect x={x + 14} y={top + 30} width={w - 28} height={h - 52} fill="url(#zellige)" {...line} />
+      <rect x={x + 14} y={top + 30} width={w - 28} height="10" fill="#c0643b" opacity="0.9" />
+      <rect x={x + 14} y={top + h - 32} width={w - 28} height="10" fill="#c0643b" opacity="0.9" />
+      <rect x={x} y={900 - 22} width={w} height="22" fill="#7a4a26" {...line} />
       <rect x={x - 22} y={top - 8} width={w + 44} height="34" rx="6" fill={wood} {...line} />
       <path d={`M${x - 10} ${top + 4} L${x + w + 10} ${top + 4}`} stroke="#c48c58" strokeWidth="3" strokeDasharray="22 14" opacity="0.6" />
     </g>
@@ -200,6 +194,20 @@ const MainLayer = memo(function MainLayer({ coffee, cookie }) {
     <svg className="layer-svg" width={W} height={WORLD.height} viewBox={`0 0 ${W} ${WORLD.height}`}>
       <defs>
         <radialGradient id="lampGlow"><stop offset="0%" stopColor="#ffd88f" stopOpacity="0.55" /><stop offset="100%" stopColor="#ffd88f" stopOpacity="0" /></radialGradient>
+        {/* Persian-blue zellige, the same tiles as the storybook's chai counter */}
+        <pattern id="zellige" width="56" height="56" patternUnits="userSpaceOnUse">
+          <rect width="56" height="56" fill="#efe5d0" />
+          <g transform="translate(28 28)">
+            <rect x="-15" y="-15" width="30" height="30" fill="#2f5d95" />
+            <rect x="-15" y="-15" width="30" height="30" fill="#2f5d95" transform="rotate(45)" />
+            <circle r="7" fill="#efe5d0" />
+            <circle r="3.2" fill="#c0643b" />
+          </g>
+          {[[0, 0], [56, 0], [0, 56], [56, 56]].map(([px, py], i) => (
+            <path key={i} d={`M${px - 7} ${py} L${px} ${py - 7} L${px + 7} ${py} L${px} ${py + 7} Z`} fill="#c0643b" opacity="0.85" />
+          ))}
+          <rect width="56" height="56" fill="none" stroke="#c9b894" strokeWidth="1" />
+        </pattern>
       </defs>
       {/* floor boards */}
       <rect x="-200" y="900" width={W + 400} height="200" fill="#8a5a30" />
@@ -238,7 +246,7 @@ const MainLayer = memo(function MainLayer({ coffee, cookie }) {
       <HangingLamp x={3500} len={150} />
       <Her x={2660} y={857} scale={1.5} pose="pour" apron="#4a2c1a" apronStrap="#2b180e" rightProp={<Pitcher />} />
       <Him x={3420} y={857} scale={1.5} pose="machine" apron="#4a2c1a" apronStrap="#2b180e" shirt="#2f4a3a" />
-      <Counter x={2280} w={1440} wood="#5a3322" front="#7a4a2c" tiles />
+      <Counter x={2280} w={1440} wood="#5a3322" front="#7a4a2c" />
       {/* milk pour into cup */}
       <path d="M2852 548 Q2850 570 2848 592" stroke="#fbf5ea" strokeWidth="6" strokeLinecap="round" fill="none" className="pour-stream" />
       <Cup x={2848} y={636} w={70} coffee="#c79a6c" steam={false} />
