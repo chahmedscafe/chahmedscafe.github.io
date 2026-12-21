@@ -3,11 +3,11 @@ import { create } from 'zustand'
 // `chapter` is written every frame by the ScrollDirector (0 → 5 down the page).
 export const scroll = { progress: 0, chapter: 0 }
 
-const NOTES_KEY = 'chahmeds-dua-board-v1'
+const NOTES_KEY = 'chahmeds-dua-board-v2'
 export const SAMPLE_NOTES = [
-  { id: 's1', name: 'A neighbour', text: 'Ya Allah, grant shifa to everyone who is unwell in our community.', ameen: 12, sample: true },
-  { id: 's2', name: 'Sara', text: 'Make this café a place of barakah, kindness and good company.', ameen: 8, sample: true },
-  { id: 's3', name: 'Student', text: 'Please make my exams easy and my efforts beneficial. Ameen!', ameen: 5, sample: true },
+  { id: 's1', name: 'Ahmed & family', text: 'Ya Allah, grant shifa to everyone who is unwell, and ease their families.', ameen: 0, sample: true },
+  { id: 's2', name: 'The two of us', text: 'Make this café a place of barakah, kindness and good company.', ameen: 0, sample: true },
+  { id: 's3', name: 'ChAhmed\'s Cafe', text: 'Bless everyone who walks through our door, and their families.', ameen: 0, sample: true },
 ]
 function loadNotes() {
   try {

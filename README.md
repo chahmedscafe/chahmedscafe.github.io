@@ -17,9 +17,9 @@ with a matte, home-baked finish.
 | II. Our bakers | The bakery: her whisking dough, him holding a tray of cookies (the tray shows the cookie you picked). On the left, a carousel of 8 cookies in 3D. Picking one plays the packaging animation: cookie into a kraft bag, cellophane wrap, fold, logo sticker. |
 | III. Coffee bar | The camera pans to the coffee bar: her pouring milk, him at the espresso machine. Choose from 8 drinks; the featured drink and the cup on the bar update. |
 | IV. Barakah | The logo and the du'a in Arabic with its English translation. |
-| V. Prayer room | Our small prayer room and the community du'a board. Visitors can write a du'a, pin it to the board (it appears on the board in the scene) and say ameen. For the demo, notes are saved in the visitor's own browser; a real shared board needs a small backend. |
+| V. Prayer room | Our small prayer room and the community du'a board. Visitors can write a du'a, pin it to the board (it appears on the board in the scene) and say ameen. Notes are saved in the visitor's own browser for now; a shared board for everyone needs a small backend. |
 
-Everything is functional: the carousel, packaging, coffee menu, "Add to order", the order drawer (demo checkout)
+Everything is functional: the carousel, packaging, coffee menu, "Add to order", the order drawer (an order list to show at the counter)
 and chapter navigation.
 
 ## Open the demo without installing anything

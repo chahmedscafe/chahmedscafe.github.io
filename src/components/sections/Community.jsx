@@ -34,14 +34,14 @@ export default function Community() {
                 <input id="dua-name" value={name} onChange={(e) => setName(e.target.value.slice(0, 24))} placeholder="Your name (optional)" />
                 <button className="btn btn-primary" type="submit" disabled={text.trim().length < 3}>Pin it up</button>
               </div>
-              <p className="dua-hint">{pinned ? 'Pinned to the board. JazakAllahu khayran.' : `${140 - text.length} characters left · notes stay in this browser for the demo`}</p>
+              <p className="dua-hint">{pinned ? 'Pinned to the board. JazakAllahu khayran.' : `${140 - text.length} characters left`}</p>
             </form>
             <div className="dua-list" aria-label="Du'as on the board">
               <AnimatePresence initial={false}>
                 {notes.slice(0, 6).map((n, i) => (
                   <motion.div key={n.id} className="dua-item" layout style={{ background: COLORS[i % COLORS.length] }}
                     initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0 }}>
-                    <p><span className="note-text">{n.text}</span> <span className="note-name">— {n.name}{n.sample ? ' (sample)' : ''}</span></p>
+                    <p><span className="note-text">{n.text}</span> <span className="note-name">— {n.name}</span></p>
                     <button className={`ameen ${n.said ? 'said' : ''}`} onClick={() => sayAmeen(n.id)} aria-label={`Say ameen to ${n.name}'s du'a`}>Ameen <b>{n.ameen}</b></button>
                   </motion.div>
                 ))}

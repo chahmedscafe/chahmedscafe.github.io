@@ -15,7 +15,7 @@ export default function Nav() {
   const { bag, clearBag } = useCafe()
   const [open, setOpen] = useState(false)
   const [active, setActive] = useState(0)
-  const [placed, setPlaced] = useState(false)
+  const [placed, setPlaced] = useState(null)
   const bar = useRef()
 
   useEffect(() => {
@@ -76,7 +76,14 @@ export default function Nav() {
                 <div className="drawer-empty">
                   <Logo size={90} />
                   <p><strong>JazakAllahu khayran</strong></p>
-                  <p>This is a demo, so no order was sent, but this is where checkout would happen.</p>
+                  <ul className="drawer-list">
+                    {placed.items.map((i) => (
+                      <li key={i.id}><span>{i.qty} × {i.name}</span><span>£{(i.qty * i.price).toFixed(2)}</span></li>
+                    ))}
+                  </ul>
+                  <div className="drawer-total"><span>Total</span><strong>£{placed.total.toFixed(2)}</strong></div>
+                  <p>Show this list at the counter and we'll pack it fresh for you.</p>
+                  <button className="btn btn-ghost wide" onClick={() => setPlaced(null)}>Start a new order</button>
                 </div>
               ) : grouped.length === 0 ? (
                 <div className="drawer-empty">
@@ -94,7 +101,7 @@ export default function Nav() {
                     ))}
                   </ul>
                   <div className="drawer-total"><span>Total</span><strong>£{total.toFixed(2)}</strong></div>
-                  <button className="btn btn-primary wide" onClick={() => { clearBag(); setPlaced(true) }}>Place demo order</button>
+                  <button className="btn btn-primary wide" onClick={() => { setPlaced({ items: grouped, total }); clearBag() }}>Finish my order</button>
                   <button className="btn btn-ghost wide" onClick={clearBag}>Clear bag</button>
                 </>
               )}

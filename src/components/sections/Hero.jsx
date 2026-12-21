@@ -55,6 +55,10 @@ export default function Hero() {
               <p className="hand">a family bakery, est. 2026</p>
               <h1>Homemade cookies, baked by the two of us</h1>
               <p className="lede">Hand-mixed dough, real chocolate and a lot of patience. Scroll down to step into our little bakery and coffee bar.</p>
+              <a href="#bakers" className="scroll-cue" aria-label="Scroll to step inside the bakery">
+                <span>Scroll, and break a cookie</span>
+                <i />
+              </a>
             </motion.div>
           </div>
           <div className="hero-art">
@@ -74,10 +78,6 @@ export default function Hero() {
               <span key={i} className="crumb" style={{ left: `${l}%`, top: `${t}%`, width: s * 2, height: s * 1.6 }} />
             ))}
           </div>
-          <a href="#bakers" className="scroll-cue" aria-label="Scroll to step inside the bakery">
-            <span>Scroll, and break a cookie</span>
-            <i />
-          </a>
         </div>
       </div>
     </section>
