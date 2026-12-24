@@ -43,6 +43,11 @@ p { margin: 0; }
 .hand { font-family: var(--hand); font-size: 1.6rem; line-height: 1; color: #a8632f; margin-bottom: 0.35rem; }
 .hand.light { color: var(--beige); }
 
+/* hand-drawn "line boil" via the sketch filter — disabled on phones/tablets,
+   where an animated SVG filter freezes the characters' own motion */
+.boil { filter: url(#sketch); }
+@media (max-width: 900px), (pointer: coarse) { .boil { filter: none; } }
+
 /* 2D character life: blinking, breathing, arms at work */
 .blink { animation: blink 5.2s infinite; }
 .him .blink { animation-delay: 1.7s; }

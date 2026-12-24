@@ -73,7 +73,7 @@ function Arm({ side, sleeve, skin, pose, children, cuff }) {
 export function Her({ x = 0, y = 0, scale = 1, pose = 'hold', apron = '#d9c3a0', apronStrap = '#b08a5e', children, leftProp, rightProp }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${scale}) translate(-110 -440)`}>
-      <g className={`character her pose-${pose}`} filter="url(#sketch)">
+      <g className={`character her pose-${pose} boil`}>
         <g className="sway" style={{ transformOrigin: '110px 440px' }}>
           {/* hijab: falls from the head onto the shoulders, nothing longer behind */}
           <path d="M110 32 C 72 32, 60 70, 62 118 C 63 150, 58 172, 60 190 L 160 190 C 162 172, 157 150, 158 118 C 160 70, 148 32, 110 32 Z" fill={HIJAB} {...ink} />
@@ -121,7 +121,7 @@ export function Him({ x = 0, y = 0, scale = 1, pose = 'hold', apron = '#c4864a',
   ]
   return (
     <g transform={`translate(${x} ${y}) scale(${scale}) translate(-110 -440)`}>
-      <g className={`character him pose-${pose}`} filter="url(#sketch)">
+      <g className={`character him pose-${pose} boil`}>
         <g className="sway alt" style={{ transformOrigin: '110px 440px' }}>
           <path d="M54 190 C 74 166, 146 166, 166 190 C 180 204, 184 240, 184 290 C 186 360, 188 410, 184 426 Q 182 440 168 440 L 52 440 Q 38 440 36 426 C 32 410, 34 360, 36 290 C 36 240, 40 204, 54 190 Z" fill={shirt} {...ink} />
           <path d="M110 178 L110 440" stroke="rgba(0,0,0,0.25)" strokeWidth="2" />

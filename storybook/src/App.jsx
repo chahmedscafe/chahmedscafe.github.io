@@ -65,7 +65,7 @@ export default function App() {
           <div className="room-scroll" ref={roomScroll}>
             <div className="room-frame"><CafeRoom onOpen={(id) => go(`/cafe/${ROOM_TO_SECTION(id)}`)} reduced={reduced} /></div>
           </div>
-          <p className="room-hint"><span className="wide">Tap anything with a label, or the jars on the spice shelf</span><span className="narrow">Swipe to look around, tap to explore</span></p>
+          <p className="room-hint"><span className="wide">Tap anything with a label, or the jars on the spice shelf</span><span className="narrow">Tap a label, or use the tabs below</span></p>
           <nav className="tab-shelf" aria-label="Places in the café">
             <a href="#/" className="tab-home" aria-label="Back to the closed book">Book</a>
             {TABS.map(([k, label]) => <a key={k} href={`#/cafe/${k}`} className={section === k ? 'on' : ''}>{label}</a>)}

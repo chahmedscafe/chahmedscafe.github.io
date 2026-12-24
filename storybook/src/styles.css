@@ -28,6 +28,8 @@ body {
 button { font: inherit; color: inherit; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+.boil { filter: url(#sketch); }
+@media (max-width: 760px), (max-height: 520px), (pointer: coarse) { .boil { filter: none; } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .app { position: fixed; inset: 0; overflow: hidden; }
 .paper-grain {
@@ -330,8 +332,11 @@ a { color: inherit; }
   .book-scene.turning .cover-flip { display: none; }
   @keyframes rise { from { opacity: 0; transform: translateY(10px); } }
   .skip-corner { position: fixed; right: 0.8rem; bottom: 0.6rem; background: rgba(251, 243, 226, 0.9); border-radius: 6px; }
-  .room-scroll { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
-  .room-frame { width: calc((100svh - 62px) * 16 / 9); min-width: 100%; }
+  /* show the whole café at once, centered — no janky sideways scrolling */
+  .room-scroll { overflow: hidden; display: grid; place-items: center; }
+  .room-frame { width: min(100%, calc((100svh - 62px) * 16 / 9)); height: auto; aspect-ratio: 16 / 9; }
+  /* the paper-grain's blend mode repaints every scroll frame; keep texture, drop the blend on touch */
+  .paper-grain { mix-blend-mode: normal; opacity: 0.14; }
   .room-hint { top: auto; bottom: 70px; font-size: 1.1rem; }
   .room-hint .wide { display: none; }
   .room-hint .narrow { display: inline; }
