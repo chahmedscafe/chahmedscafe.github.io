@@ -3,6 +3,7 @@ import { Her, Him, SketchFilters } from '../../../src/components/world/Character
 import { MiniCookie, Plant } from '../../../src/components/world/Props'
 import { ink, inkThin, INK, BLUE, TERRA, GOLD, SAGE, Lantern, Vine, Rosette } from './Ornaments'
 import { SPICES } from '../data/recipes'
+import Guests from './Guests'
 
 // The café interior, drawn as one big storybook illustration (viewBox 1600×900).
 // Every object you can use is a <Hot> spot: click, tap, or Tab + Enter.
@@ -163,7 +164,7 @@ export default function CafeRoom({ onOpen, reduced }) {
       </Hot>
 
       {/* ── baking shelf: banana bread and cupcakes ── */}
-      <Hot id="bakes" label="Baking shelf" onOpen={open} tagX={1316} tagY={676}>
+      <Hot id="bakes" label="Baking shelf" onOpen={open} tagX={1316} tagY={620}>
         <g filter="url(#ink)">
           <rect x="1244" y="190" width="150" height="450" rx="6" fill="#9c6537" {...ink} />
           <rect x="1258" y="206" width="122" height="420" fill="#7a4a26" />
@@ -262,6 +263,8 @@ export default function CafeRoom({ onOpen, reduced }) {
         </g>
         <text key={catAwake} x="70" y="-42" className="zzz">{catAwake % 3 === 0 ? 'z z z' : catAwake % 3 === 1 ? 'mrrp?' : 'purr…'}</text>
       </g>
+
+      <Guests />
 
       {/* front plants */}
       <Plant x={40} y={900} s={1.1} />
